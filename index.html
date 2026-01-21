@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SHOWER RECORDS – Portfolio</title>
+
+<style>
+  :root{
+    --bg:#111;
+    --card:#171717;
+    --card2:#141414;
+    --line:#2a2a2a;
+    --text:#fff;
+    --muted:#b9b9b9;
+    --accent:#ffcc00;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .container{max-width:980px;margin:0 auto;padding:24px 16px}
+  h1{margin:10px 0 6px;font-size:32px}
+  h2{margin:34px 0 12px;font-size:22px}
+  h3{margin:14px 0 10px;font-size:18px}
+  p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+
+  /* HERO */
+  .hero{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}
+  .heroLeft{min-width:240px}
+  .heroLogoWrap{width:210px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0c0c0c}
+  .heroLogoWrap video{display:block;width:100%;height:auto;background:#000}
+  .heroRight{flex:1;min-width:260px;padding-top:6px}
+
+  /* FILTERS */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 14px}
+  .filters button{
+    padding:7px 12px;border:1px solid #444;background:#1c1c1c;color:#fff;
+    border-radius:12px;cursor:pointer;font-weight:700;font-size:12px;
+  }
+  .filters button.active{background:var(--accent);color:#000;border-color:var(--accent)}
+  .section{display:block}
+  .hidden{display:none}
+
+  /* COMMON CARD */
+  .setCard{
+    background:linear-gradient(180deg,#191919,#131313);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    margin:14px 0;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.02) inset;
+  }
+
+  /* COMPARISON */
+  .comparisonGrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    align-items:start;
+    margin:10px 0 12px;
+  }
+
+  .audioCard{
+    position:relative;
+    border-radius:18px;
+    border:1px solid var(--line);
+    background:#0c0c0c;
+    padding:18px;
+    min-height:230px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    overflow:hidden;
+  }
+
+  /* 이미지: "정사각형 + 작게 + 중앙" */
+  .audioCard img{
+    width:170px;height:170px;
+    object-fit:cover;
+    border-radius:16px;
+    border:1px solid #222;
+    background:#000;
+    display:block;
+  }
+
+  /* 중앙 큰 플레이 아이콘(투명) */
+  .audioCard .playOverlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+  }
+  .audioCard .playOverlay span{
+    width:78px;height:78px;
+    border-radius:999px;
+    background:rgba(0,0,0,0.35);
+    border:1px solid rgba(255,255,255,0.10);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:rgba(255,204,0,0.95);
+    font-size:34px;
+    font-weight:900;
+    backdrop-filter:blur(2px);
+  }
+
+  /* 재생 중이면 아이콘을 "⏸"로 */
+  .audioCard.playing .playOverlay span{content:""; }
+  .audioCard.playing .playOverlay span::before{content:"⏸";}
+  .audioCard:not(.playing) .playOverlay span::before{content:"▶";}
+
+  /* TABLE */
+  .tableWrap{
+    width:100%;
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--card2);
+  }
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{
+    border-top:1px solid #2f2f2f;
+    border-right:1px solid #2f2f2f;
+    padding:10px 10px;
+    text-align:center;
+    vertical-align:middle;
+  }
+  tr:first-child th{border-top:none}
+  th:last-child, td:last-child{border-right:none}
+  th{color:#fff;background:#151515;font-weight:800}
+  td:first-child{color:#fff;font-weight:800;background:#141414;width:160px}
+  td{color:#e7e7e7}
+
+  /* BUILD-UP */
+  .buildupRow{
+    display:grid;
+    grid-template-columns:240px 1fr;
+    gap:18px;
+    align-items:stretch;
+    margin-top:6px;
+  }
+  .buildupImgWrap{
+    border-radius:18px;
+    border:1px solid var(--line);
+    background:#0c0c0c;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:260px;
+  }
+  .buildupImg{
+    width:200px;height:200px;
+    object-fit:cover;
+    border-radius:16px;
+    border:1px solid #222;
+    display:block;
+    background:#000;
+  }
+
+  .stageBox{
+    border-radius:18px;
+    border:1px solid var(--line);
+    background:#101010;
+    padding:14px;
+  }
+
+  /* Stage 버튼: "표 가로폭 꽉" + 1/2/3 동일 */
+  .stage-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .stage-buttons button{
+    width:100%;
+    padding:14px 0;
+    background:var(--accent);
+    border:none;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:900;
+    font-size:16px;
+    color:#000;
+  }
+  .stage-buttons button:active{transform:scale(0.99)}
+
+  /* VIDEO */
+  .videoCard{
+    background:linear-gradient(180deg,#191919,#131313);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    margin:14px 0;
+  }
+  .videoRow{
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:18px;
+    align-items:start;
+  }
+  .videoDesc p{margin-top:6px}
+  .videoPlayer{
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    background:#000;
+  }
+  /* 9:16 유지 */
+  .videoPlayer video{
+    width:100%;
+    height:auto;
+    display:block;
+    aspect-ratio:9/16;
+    background:#000;
+  }
+
+  /* Responsive */
+  @media (max-width:840px){
+    .comparisonGrid{grid-template-columns:1fr}
+    .buildupRow{grid-template-columns:1fr}
+    .videoRow{grid-template-columns:1fr}
+    td:first-child{width:130px}
+  }
+/* Build-up Stage 버튼 내부 레이아웃 */
+.stageBtn{
+  position:relative;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+
+/* 오른쪽 ▶ 플레이 아이콘 */
+.stageBtn::after{
+  content:"▶";
+  position:absolute;
+  right:18px;
+  font-size:20px;
+  font-weight:bold;
+  opacity:0.9;
+}
+.heroNotice{
+  margin:18px 0 16px;
+  padding:14px 18px;
+  border-radius:14px;
+  background:rgba(255,204,0,0.08);
+  border:1px solid rgba(255,204,0,0.35);
+
+  color:#ffcc00;
+  font-weight:800;
+  font-size:17px;
+  line-height:1.6;
+}
+
+.heroNotice{
+  margin:18px 0 16px;
+  padding:14px 18px;
+  border-radius:14px;
+  background:rgba(255,204,0,0.08);
+  border:1px solid rgba(255,204,0,0.35);
+
+  color:#ffcc00;
+  font-weight:800;
+  font-size:17px;
+  line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="heroLeft">
+      <div class="heroLogoWrap">
+        <!-- 로고 루프: 유지(중복차단 대상 제외) -->
+        <video class="logoLoop" src="video/logo-loop.mp4" autoplay loop muted playsinline></video>
+      </div>
+    </div>
+
+    <div class="heroRight">
+<h1>SHOWER RECORDS</h1>
+<p>Quick Press & Freshly Served Sound</p>
+
+
+<p class="heroNotice">
+※ 본 페이지의 모든 트랙은 특정 게임의 수록 음악이 아닙니다.<br>
+게임의 음악적 DNA를 분석해, 샤워레코드가 직접 설계·제작한 오리지널 사운드 디자인 결과물입니다.
+</p>
+
+
+
+      <div style="margin-top:10px">
+        <p>Portfolio (Comparison / Build-up / Sound Design Toolkit)</p>
+        <p>Contact: <a href="mailto:td109@naver.com">td109@naver.com</a></p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="active" data-filter="all">ALL</button>
+        <button data-filter="comparison">COMPARISON</button>
+        <button data-filter="buildup">BUILD-UP</button>
+        <button data-filter="video">TOOLKIT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sections -->
+  <section class="section" id="secComparison" data-section="comparison">
+    <h2>Comparison</h2>
+
+<p class="sectionDesc">
+여기는 같은 장르 안에서도 서로 상반된 음악적 대척점이 있다는 것을 비교하며 들어볼 수 있는 모니터링 섹션입니다.
+</p>
+
+
+    <div id="comparisonWrap"></div>
+  </section>
+
+  <section class="section" id="secBuildup" data-section="buildup">
+    <h2>Build-up</h2>
+<p class="sectionDesc">
+이곳은 각 게임 고유의 Tone & Manner를 유지하면서도, 플레이 상황에 따라 단계적으로 고조되는 사운드 빌드업을 들어보실 수 있는 쇼케이스입니다.
+</p>
+
+
+
+
+    <div id="buildupWrap"></div>
+  </section>
+
+  <section class="section" id="secVideo" data-section="video">
+    <h2>Sound Design Toolkit</h2>
+<p class="sectionDesc">
+기획자의 막연한 아이디어를 데이터 기반의 사운드 설계도로 변환하는 샤워레코드의 Lab입니다.
+</p>
+
+
+    <!-- Case 01만 표시 (Case 02/03 숨김 요구 반영) -->
+    <div class="videoCard">
+      <div class="videoRow">
+        <div class="videoDesc">
+<h3 style="margin:0 0 6px">From Concept to Sound DNA</h3>
+
+<p class="toolkitMain">
+이 섹션은 기획자의 아이디어를 데이터 기반 사운드 설계도로 구체화하는 샤워레코드의 Lab입니다.<br>
+샤워레코드의 사운드 설계 툴킷은<br>
+정량적 데이터(80%)와 정성적 무드(20%)를 결합해<br>
+당신이 원하는 사운드 DNA를 구조적으로 도출합니다.
+</p>
+
+<div class="toolkitList">
+
+<h4>01. 게임 BGM 빌더 (Game BGM Builder)</h4>
+<p>
+플레이의 흐름을 주도하는 음악적 서사 설계.<br>
+서베이 방식의 6단계 선택으로 BGM 구조를 구축합니다.
+</p>
+
+<h4>02. 뮤직 엠비언스 빌더 (Music Ambience Builder)</h4>
+<p>
+공간의 질감과 무드를 완성하는 음악적 환경 설계.<br>
+텍스처 중심의 앰비언스 사운드를 정밀하게 빌드합니다.
+</p>
+
+<h4>03. 레퍼런스 분석 빌더 (Reference Analysis Builder)</h4>
+<p>
+아티스트·곡명 기반 사운드 역설계.<br>
+80:20 데이터 매칭으로 제작 프롬프트를 생성합니다.
+</p>
+
+</div>
+
+
+
+        </div>
+        <div class="videoPlayer">
+          <video class="caseVideo" src="video/case01.mp4" controls playsinline></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- single audio element -->
+  <audio id="audio"></audio>
+
+</div>
+
+<script>
+/* =========================
+   1) BUILD CONTENT (01~20)
+   ========================= */
+
+const comparisonWrap = document.getElementById("comparisonWrap");
+const buildupWrap = document.getElementById("buildupWrap");
+
+/* =========================
+   TITLE / STAGE LABELS
+   - 텍스트 교체만 반영
+   ========================= */
+
+const comparisonTitleLabels = {
+  "01":"1️⃣ RPG 장르 내 감정·서사 비교",
+  "02":"2️⃣ Action 장르 내 감정·서사 비교",
+  "03":"3️⃣ Shooter 장르 내 감정·서사 비교",
+  "04":"4️⃣ Strategy 장르 내 감정·서사 비교",
+  "05":"5️⃣ Horror 장르 내 감정·서사 비교",
+  "06":"6️⃣ Fighting 장르 내 감정·서사 비교",
+  "07":"7️⃣ Sports 장르 내 감정·서사 비교",
+  "08":"8️⃣ MOBA 장르 내 감정·서사 비교",
+  "09":"9️⃣ Rogue-like 장르 내 감정·서사 비교",
+  "10":"🔟 Casual / Arcade 장르 내 감정·서사 비교"
+};
+
+const buildupTitleLabels = {
+  11:"1️⃣ 라그나로크 (RPG)",
+  12:"2️⃣ 라스트 오브 어스 (Action)",
+  13:"3️⃣ 헤일로 (Shooter)",
+  14:"4️⃣ 스타크래프트 (Strategy)",
+  15:"5️⃣ 데이 바이 데이라이트 (Horror)",
+  16:"6️⃣ 철권 (Fighting)",
+  17:"7️⃣ 그란 투리스모 (Sports) ",
+  18:"8️⃣ 리그 오브 레전드 (MOBA) ",
+  19:"9️⃣ 하데스 (Rogue-like) ",
+  20:"🔟 폴가이즈 (Casual / Arcade)"
+};
+
+const buildupStageLabels = {
+  11:["마을/안식","필드/모험","필드/전투"],
+  12:["탐색/여정","긴장/조우","생존/전투"],
+  13:["탐험/매복","대치/긴장","전면전/크라이막스"],
+  14:["내정/건설/자원","정찰/교전 직전","대규모 전투"],
+  15:["정적/전조","추적","극한/위기"],
+  16:["대치/선택","교전라운드","파이널라운드"],
+  17:["대기","레이스 중","막판"],
+  18:["초반","교전","한타"],
+  19:["휴식","전투","보스"],
+  20:["시작/대기","경쟁/레이스","결전/결승"]
+};
+
+const comparisonTableData = {
+  "01": {
+    "header": [
+      "구분",
+      "라그나로크",
+      "파이널 판타지"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "서정적",
+        "웅장한"
+      ],
+      [
+        "감정의 크기",
+        "작고 잔잔함",
+        "크고 극적임"
+      ],
+      [
+        "감정의 방향",
+        "개인적",
+        "집단적"
+      ],
+      [
+        "서사 성격",
+        "동화적",
+        "영웅적"
+      ]
+    ]
+  },
+  "02": {
+    "header": [
+      "구분",
+      "라스트 오브 어스",
+      "데빌 메이 크라이"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "고독하고 절제됨",
+        "공격적, 스타일리시"
+      ],
+      [
+        "감정의 크기",
+        "중간, 억제됨",
+        "크고 과장됨"
+      ],
+      [
+        "감정의 방향",
+        "개인적",
+        "개인 플레이 쾌감"
+      ],
+      [
+        "서사 성격",
+        "인간적 생존 서사",
+        "액션 쾌감 중심"
+      ]
+    ]
+  },
+  "03": {
+    "header": [
+      "구분",
+      "헤일로",
+      "둠(DOOM)"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "신비롭고 장엄함",
+        "공격적이고 과격함"
+      ],
+      [
+        "감정의 크기",
+        "중~대형",
+        "매우 큼"
+      ],
+      [
+        "감정의 방향",
+        "집단적",
+        "개인적 분노"
+      ],
+      [
+        "서사 성격",
+        "SF 영웅 서사",
+        "파괴 중심 액션"
+      ]
+    ]
+  },
+  "04": {
+    "header": [
+      "구분",
+      "문명",
+      "스타크래프트"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "차분하고 장기적",
+        "긴장감 있는 전투 중심"
+      ],
+      [
+        "감정의 크기",
+        "점진적 확대",
+        "중간"
+      ],
+      [
+        "감정의 방향",
+        "문명 단위",
+        "집단적"
+      ],
+      [
+        "서사 성격",
+        "역사·문명 서사",
+        "전쟁 중심 서사"
+      ]
+    ]
+  },
+  "05": {
+    "header": [
+      "구분",
+      "사일런트 힐",
+      "데드 바이 데이라이트"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "불안하고 음울함",
+        "위협적이고 긴박함"
+      ],
+      [
+        "감정의 크기",
+        "낮지만 지속적",
+        "급격히 증폭"
+      ],
+      [
+        "감정의 방향",
+        "개인적 심리",
+        "생존 집단"
+      ],
+      [
+        "서사 성격",
+        "심리적 공포",
+        "추격·위기 서사"
+      ]
+    ]
+  },
+  "06": {
+    "header": [
+      "구분",
+      "철권",
+      "소울칼리버"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "진중하고 스타일리시",
+        "장중하고 판타지적"
+      ],
+      [
+        "감정의 크기",
+        "중~대형",
+        "중~대형"
+      ],
+      [
+        "감정의 방향",
+        "개인 캐릭터 중심",
+        "캐릭터 서사"
+      ],
+      [
+        "서사 성격",
+        "캐릭터 드라마",
+        "무기·서사 중심"
+      ]
+    ]
+  },
+  "07": {
+    "header": [
+      "구분",
+      "그란 투리스모",
+      "니드 포 스피드 언바운드"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "세련되고 차분함",
+        "스트리트, 스타일리시"
+      ],
+      [
+        "감정의 크기",
+        "점진적 몰입",
+        "지속적 고조"
+      ],
+      [
+        "감정의 방향",
+        "개인 집중",
+        "개인 표현"
+      ],
+      [
+        "서사 성격",
+        "체험·몰입 중심",
+        "질주·자기표현"
+      ]
+    ]
+  },
+  "08": {
+    "header": [
+      "구분",
+      "리그 오브 레전드",
+      "도타 2"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "시네마틱하고 드라마틱",
+        "묵직하고 진중함"
+      ],
+      [
+        "감정의 크기",
+        "크고 극적임",
+        "중~대형"
+      ],
+      [
+        "감정의 방향",
+        "팀 기반 집단 서사",
+        "전략 중심 집단"
+      ],
+      [
+        "서사 성격",
+        "영웅 서사",
+        "전쟁 서사"
+      ]
+    ]
+  },
+  "09": {
+    "header": [
+      "구분",
+      "슬레이 더 스파이어",
+      "하데스"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "차분하고 집중됨",
+        "강렬하고 스타일리시"
+      ],
+      [
+        "감정의 크기",
+        "낮음",
+        "중~대형"
+      ],
+      [
+        "감정의 방향",
+        "개인적 사고",
+        "개인적 투쟁"
+      ],
+      [
+        "서사 성격",
+        "전략적 순환 구조",
+        "반복형 영웅 서사"
+      ]
+    ]
+  },
+  "10": {
+    "header": [
+      "구분",
+      "폴가이즈",
+      "슈퍼 마리오"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "유쾌하고 장난스러움",
+        "밝고 경쾌함"
+      ],
+      [
+        "감정의 크기",
+        "작고 즉각적",
+        "중간"
+      ],
+      [
+        "감정의 방향",
+        "집단적 즐거움",
+        "개인 플레이"
+      ],
+      [
+        "서사 성격",
+        "놀이 중심",
+        "모험 중심"
+      ]
+    ]
+  }
+};
+
+const buildupTableData = {
+  "11": {
+    "header": [
+      "구분",
+      "마을/안식",
+      "필드/모험",
+      "필드/전투"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "평온하고 서정적",
+        "불안, 긴장감",
+        "웅장하고 격렬함"
+      ],
+      [
+        "에너지 레벨",
+        "낮음",
+        "중간",
+        "높음"
+      ],
+      [
+        "편성",
+        "소편성 (피아노, 벨)",
+        "스트링 저음 추가",
+        "풀 오케스트라"
+      ],
+      [
+        "음악 역할",
+        "세계에 스며듦",
+        "위기 예고",
+        "전투 몰입 유도"
+      ]
+    ]
+  },
+  "12": {
+    "header": [
+      "구분",
+      "탐색/여정",
+      "긴장/조우",
+      "생존/전투"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "신비롭고 묵직함",
+        "위협적",
+        "파괴적"
+      ],
+      [
+        "에너지 레벨",
+        "낮음",
+        "중간",
+        "매우 높음"
+      ],
+      [
+        "편성",
+        "드론, 저음 패드",
+        "타악기 점진 유입",
+        "브라스·타악 폭발"
+      ],
+      [
+        "음악 역할",
+        "세계관 유지",
+        "전투 전조",
+        "전투 주도"
+      ]
+    ]
+  },
+  "13": {
+    "header": [
+      "구분",
+      "탐험/매복",
+      "대치/긴장",
+      "전면전/크라이막스"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "신비롭고 광활함",
+        "긴박함",
+        "영웅적"
+      ],
+      [
+        "에너지 레벨",
+        "낮음",
+        "중간",
+        "높음"
+      ],
+      [
+        "편성",
+        "신스 패드",
+        "베이스·리듬 추가",
+        "브라스·강한 비트"
+      ],
+      [
+        "음악 역할",
+        "공간감 형성",
+        "교전 예측",
+        "전투 고조"
+      ]
+    ]
+  },
+  "14": {
+    "header": [
+      "구분",
+      "내정/건설/자원",
+      "정찰/교전 직전",
+      "대규모 전투"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "차분함",
+        "긴장",
+        "압도적"
+      ],
+      [
+        "에너지 레벨",
+        "낮음",
+        "중간",
+        "높음"
+      ],
+      [
+        "편성",
+        "미니멀 리듬",
+        "리듬 복잡도 증가",
+        "대형 타악·오케스트라"
+      ],
+      [
+        "음악 역할",
+        "집중 유지",
+        "판단 압박",
+        "전투 몰입"
+      ]
+    ]
+  },
+  "15": {
+    "header": [
+      "구분",
+      "정적/전조",
+      "추적",
+      "극한/위기"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "불안",
+        "공포 고조",
+        "패닉"
+      ],
+      [
+        "에너지 레벨",
+        "매우 낮음",
+        "중간",
+        "높음"
+      ],
+      [
+        "편성",
+        "앰비언트 노이즈",
+        "심박·금속음",
+        "빠른 노이즈 비트"
+      ],
+      [
+        "음악 역할",
+        "긴장 유지",
+        "위험 경고",
+        "공포 증폭"
+      ]
+    ]
+  },
+  "16": {
+    "header": [
+      "구분",
+      "대치/선택",
+      "교전라운드",
+      "파이널라운드"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "팽팽함",
+        "긴장",
+        "폭발"
+      ],
+      [
+        "에너지 레벨",
+        "중간",
+        "중~높음",
+        "매우 높음"
+      ],
+      [
+        "편성",
+        "그루비한 베이스",
+        "리드 신스 강조",
+        "강렬한 드럼"
+      ],
+      [
+        "음악 역할",
+        "리듬 유지",
+        "몰입 강화",
+        "피니시 연출"
+      ]
+    ]
+  },
+  "17": {
+    "header": [
+      "구분",
+      "대기",
+      "레이스 중",
+      "막판"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "세련됨",
+        "몰입",
+        "카타르시스"
+      ],
+      [
+        "에너지 레벨",
+        "낮음",
+        "중간",
+        "높음"
+      ],
+      [
+        "편성",
+        "라운지/일렉",
+        "비트 강화",
+        "웅장한 신스"
+      ],
+      [
+        "음악 역할",
+        "분위기 조성",
+        "집중 유지",
+        "성취감 극대화"
+      ]
+    ]
+  },
+  "18": {
+    "header": [
+      "구분",
+      "초반",
+      "교전",
+      "한타"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "신비롭고 차분함",
+        "긴박",
+        "장엄"
+      ],
+      [
+        "에너지 레벨",
+        "낮음",
+        "중간",
+        "높음"
+      ],
+      [
+        "편성",
+        "패드 중심",
+        "드럼 유입",
+        "풀 오케스트라"
+      ],
+      [
+        "음악 역할",
+        "게임 시작 안정",
+        "긴장 유도",
+        "전투 극대화"
+      ]
+    ]
+  },
+  "19": {
+    "header": [
+      "구분",
+      "휴식",
+      "전투",
+      "보스"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "몽환적",
+        "공격적",
+        "광포함"
+      ],
+      [
+        "에너지 레벨",
+        "낮음",
+        "중간",
+        "매우 높음"
+      ],
+      [
+        "편성",
+        "기타·신스",
+        "락 리프 강화",
+        "헤비 메탈"
+      ],
+      [
+        "음악 역할",
+        "리듬 완화",
+        "몰입 강화",
+        "클라이맥스"
+      ]
+    ]
+  },
+  "20": {
+    "header": [
+      "구분",
+      "시작/대기",
+      "경쟁/레이스",
+      "결전/결승"
+    ],
+    "rows": [
+      [
+        "기본 감성",
+        "유쾌함",
+        "활기참",
+        "흥분"
+      ],
+      [
+        "에너지 레벨",
+        "낮음",
+        "중간",
+        "높음"
+      ],
+      [
+        "편성",
+        "밝은 멜로디",
+        "브라스 추가",
+        "가속 비트"
+      ],
+      [
+        "음악 역할",
+        "분위기 형성",
+        "재미 증폭",
+        "절정 연출"
+      ]
+    ]
+  }
+};
+
+
+
+/* Comparison 01~10 */
+for(let i=1;i<=10;i++){
+  const n = String(i).padStart(2,"0");
+
+  
+
+  const cmp = comparisonTableData[n];
+  const cmpTableRows = cmp.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+const card = document.createElement("div");
+  card.className = "setCard";
+  card.innerHTML = `
+    <h3>${comparisonTitleLabels[n]}</h3>
+
+
+    <div class="comparisonGrid">
+      <div class="audioCard" data-audio="audio/set${n}_a.mp3">
+        <img src="images/set${n}_a.png" alt="set${n}_a"
+             onerror="this.style.display='none'; this.parentElement.style.cursor='default'; this.parentElement.style.opacity='0.6';">
+        <div class="playOverlay"><span></span></div>
+      </div>
+
+      <div class="audioCard" data-audio="audio/set${n}_b.mp3">
+        <img src="images/set${n}_b.png" alt="set${n}_b"
+             onerror="this.style.display='none'; this.parentElement.style.cursor='default'; this.parentElement.style.opacity='0.6';">
+        <div class="playOverlay"><span></span></div>
+      </div>
+    </div>
+
+    <div class="tableWrap">
+      <table>
+        <tr><th>${cmp.header[0]}</th><th>${cmp.header[1]}</th><th>${cmp.header[2]}</th></tr>
+        ${cmpTableRows}
+      </table>
+    </div>
+  `;
+  comparisonWrap.appendChild(card);
+}
+
+/* Build-up 11~20 */
+for(let i=11;i<=20;i++){
+  const card = document.createElement("div");
+  card.className = "setCard";
+  
+
+  const bu = buildupTableData[i];
+  const buTableRows = bu.rows.map(r => `
+            <tr>
+              <td>${r[0]}</td>
+              <td>${r[1]}</td>
+              <td>${r[2]}</td>
+              <td>${r[3]}</td>
+            </tr>
+          `).join("");
+card.innerHTML = `
+    <h3>${buildupTitleLabels[i]}</h3>
+
+
+    <div class="buildupRow">
+      <div class="buildupImgWrap">
+        <img class="buildupImg" src="images/set${i}.png" alt="set${i}"
+             onerror="this.style.display='none'; this.parentElement.style.opacity='0.6';">
+      </div>
+
+      <div class="stageBox">
+        <div class="stage-buttons">
+  <button type="button" class="stageBtn" data-audio="audio/set${i}_1.mp3">${buildupStageLabels[i][0]}</button>
+  <button type="button" class="stageBtn" data-audio="audio/set${i}_2.mp3">${buildupStageLabels[i][1]}</button>
+  <button type="button" class="stageBtn" data-audio="audio/set${i}_3.mp3">${buildupStageLabels[i][2]}</button>
+</div>
+
+
+        <div class="tableWrap">
+          <table>
+            <tr>
+              <th>${bu.header[0]}</th>
+              <th>${bu.header[1]}</th>
+              <th>${bu.header[2]}</th>
+              <th>${bu.header[3]}</th>
+            </tr>
+            ${buTableRows}
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+  buildupWrap.appendChild(card);
+}
+
+/* =========================
+   2) FILTERS
+   ========================= */
+const filterWrap = document.getElementById("filters");
+const sections = document.querySelectorAll("[data-section]");
+
+filterWrap.addEventListener("click", (e)=>{
+  const btn = e.target.closest("button");
+  if(!btn) return;
+
+  document.querySelectorAll("#filters button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+
+  const f = btn.dataset.filter;
+  sections.forEach(sec=>{
+    if(f==="all") sec.classList.remove("hidden");
+    else sec.classList.toggle("hidden", sec.dataset.section !== f);
+  });
+});
+
+/* =========================
+   3) MEDIA CONTROLLER
+   - 오디오/비디오 중복 완전 차단
+   - 로고루프는 유지
+   ========================= */
+
+const audioEl = document.getElementById("audio");
+let currentAudioSrc = null;
+
+function stopAudio(){
+  if(!audioEl) return;
+  audioEl.pause();
+  audioEl.currentTime = 0;
+  currentAudioSrc = null;
+  document.querySelectorAll(".audioCard.playing").forEach(c=>c.classList.remove("playing"));
+}
+
+function stopAllVideosExcept(keepVideo){
+  document.querySelectorAll("video").forEach(v=>{
+    if(v === keepVideo) return;
+    if(v.classList.contains("logoLoop")) return; // 로고 유지
+    v.pause();
+    v.currentTime = 0;
+  });
+}
+
+function stopAllNonLogoVideos(){
+  document.querySelectorAll("video").forEach(v=>{
+    if(v.classList.contains("logoLoop")) return;
+    v.pause();
+    v.currentTime = 0;
+  });
+}
+
+function playAudio(src, uiCard){
+  if(!src) return;
+
+  // 같은 곡이면 토글 정지
+  if(currentAudioSrc === src){
+    stopAudio();
+    return;
+  }
+
+  // 오디오 시작 시: 비디오(로고 제외) 전부 정지
+  stopAllNonLogoVideos();
+
+  // 기존 오디오 정리
+  stopAudio();
+
+  // 재생
+  audioEl.src = src;
+  audioEl.play().catch(()=>{ /* 브라우저 정책/경로 문제 시 무시 */ });
+  currentAudioSrc = src;
+
+  if(uiCard) uiCard.classList.add("playing");
+}
+
+/* Comparison: 이미지 카드 클릭으로 재생/정지 */
+document.querySelectorAll(".audioCard").forEach(card=>{
+  card.addEventListener("click", ()=>{
+    const src = card.dataset.audio;
+    // 이미지가 에러로 숨겨졌으면 클릭 막기
+    const img = card.querySelector("img");
+    if(img && img.style.display === "none") return;
+    playAudio(src, card);
+  });
+});
+
+/* Build-up: Stage 버튼 클릭으로 재생 (버튼은 playing표시 안함) */
+document.querySelectorAll(".stage-buttons button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const src = btn.dataset.audio;
+    playAudio(src, null);
+  });
+});
+
+/* 비디오 재생 시: 오디오 + 다른 비디오(로고 제외) 정지 */
+document.querySelectorAll("video").forEach(v=>{
+  v.addEventListener("play", ()=>{
+    if(v.classList.contains("logoLoop")) return;
+    stopAudio();
+    stopAllVideosExcept(v);
+  });
+});
+
+/* 오디오 끝나면 UI 정리 */
+audioEl.addEventListener("ended", ()=> stopAudio());
+
+</script>
+</body>
+</html>
